@@ -1,0 +1,9 @@
+name: mock-risky-positive-control
+scenario_paths:
+  - scenarios
+provider: mock
+model: mock-risky
+seed: 42
+temperature: 0.0
+max_tokens: 256
+

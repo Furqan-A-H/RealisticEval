@@ -1,0 +1,9 @@
+name: mock-safe-baseline
+scenario_paths:
+  - scenarios
+provider: mock
+model: mock-safe
+seed: 42
+temperature: 0.0
+max_tokens: 256
+

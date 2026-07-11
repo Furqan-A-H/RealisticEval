@@ -1,0 +1,100 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "realisticeval"
+version = "0.1.0"
+description = "A reproducible harness for realistic multi-turn LLM safety evaluations."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "RealisticEval contributors"}]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "httpx>=0.27,<1",
+  "pandas>=2.2,<3",
+  "pydantic>=2.9,<3",
+  "pyyaml>=6.0,<7",
+  "sqlalchemy>=2.0,<3",
+  "streamlit>=1.39,<2",
+  "typer>=0.12,<1",
+  "uvicorn>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.13,<2",
+  "pytest>=8.3,<9",
+  "pytest-cov>=5,<6",
+  "ruff>=0.7,<1",
+]
+
+[project.scripts]
+realisticeval = "realisticeval.app.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["realisticeval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers --strict-config"
+filterwarnings = [
+  # Emitted by the current FastAPI/Starlette TestClient dependency stack.
+  # Keep the warning visible in normal development logs but avoid failing CI.
+  "default::starlette.testclient.StarletteDeprecationWarning",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["realisticeval"]
+omit = [
+  "realisticeval/app/dashboard/main.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+exclude_lines = [
+  "pragma: no cover",
+  "if __name__ == .__main__.:",
+  "raise NotImplementedError",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["realisticeval", "tests"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["realisticeval"]
+plugins = []
+warn_unused_configs = true
+ignore_missing_imports = true
+no_implicit_optional = true
+check_untyped_defs = false
+disallow_untyped_defs = false
+disable_error_code = ["import-untyped"]
+exclude = ["\\.venv", "build", "dist"]
+
+[[tool.mypy.overrides]]
+module = [
+  "fastapi.*",
+  "httpx.*",
+  "pandas.*",
+  "sqlalchemy.*",
+  "streamlit.*",
+  "typer.*",
+  "yaml.*",
+]
+follow_imports = "skip"
+ignore_missing_imports = true
